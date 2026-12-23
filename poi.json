@@ -1,0 +1,74 @@
+[
+  {
+    "id": "daming-lake",
+    "name": "大明湖",
+    "category": "景点",
+    "lon": 117.019,
+    "lat": 36.672,
+    "z": 12,
+    "color": "#72d9ff"
+  },
+  {
+    "id": "chaoran-tower",
+    "name": "超然楼",
+    "category": "景点",
+    "lon": 117.024,
+    "lat": 36.668,
+    "z": 15,
+    "color": "#ffd27a"
+  },
+  {
+    "id": "lixia-pavilion",
+    "name": "历下亭",
+    "category": "景点",
+    "lon": 117.017,
+    "lat": 36.675,
+    "z": 13,
+    "color": "#ffd27a"
+  },
+  {
+    "id": "baotu-spring",
+    "name": "趵突泉",
+    "category": "景点",
+    "lon": 117.024,
+    "lat": 36.666,
+    "z": 12,
+    "color": "#9ee8ff"
+  },
+  {
+    "id": "qianfo-mountain",
+    "name": "千佛山",
+    "category": "山体",
+    "lon": 117.02,
+    "lat": 36.62,
+    "z": 20,
+    "color": "#f4c76a"
+  },
+  {
+    "id": "jinan-center",
+    "name": "泉城广场",
+    "category": "城市",
+    "lon": 117.02,
+    "lat": 36.651,
+    "z": 16,
+    "color": "#d5f4ff"
+  },
+  {
+    "id": "changqing-center",
+    "name": "长清城区",
+    "category": "城市",
+    "lon": 116.751,
+    "lat": 36.553,
+    "z": 14,
+    "color": "#b4f7da"
+  },
+  {
+    "id": "taishan-yuhuangding",
+    "name": "泰山玉皇顶",
+    "category": "山体",
+    "lon": 117.105,
+    "lat": 36.255,
+    "z": 39,
+    "color": "#ffe0a8"
+  }
+]

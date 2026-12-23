@@ -30,6 +30,7 @@ python fallback_model/generate_model.py
 - SRTM 1 Arc-Second Global 真实高程裁剪到 220 × 220 网格
 - 按高程自动变色的地形材质和高程图例
 - 济南市区、长清区、大明湖和泰山场景书签
+- POI JSON 点位层与近景地标标签
 - Blender 相机、灯光、材质与可编辑场景
 - 浏览器中的旋转、缩放、平移和地形着色切换
 
@@ -40,6 +41,7 @@ python fallback_model/generate_model.py
 ## 体积
 
 当前项目约 15 MB，包含可编辑 Blender 工程、GLB、预览图、OBJ 和脚本，远低于最终 10 GB 和过程 20 GB 的限制。`BUDGET.md` 记录了体积控制策略。
+
 
 
 
