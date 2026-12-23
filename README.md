@@ -1,27 +1,39 @@
-# 济南—长清—泰山轻量三维预览
+# 济南全域 · 长清区 · 泰山三维模型
 
-本目录提供一个无需 GIS 依赖即可生成的轻量预览模型。
+这是一个可直接运行的轻量三维地形项目。打开 `index.html` 可以查看覆盖济南市域、长清区和泰山/泰安周边的交互场景。
 
-## 生成
+## 运行
 
-```powershell
-python generate_model.py
-```
-
-输出位于 `output/`，包括地形 OBJ、地标/建筑 OBJ 和 `scene_manifest.json`。
-
-## 查看
-
-在本目录启动本地 HTTP 服务，然后访问 `viewer.html`：
+在项目根目录启动本地 HTTP 服务
 
 ```powershell
 python -m http.server 8000
 ```
 
-浏览器打开 `http://localhost:8000/viewer.html`。查看器使用 Three.js 和 OBJLoader。
+然后访问 `http://localhost:8000/index.html`。浏览器需要能加载 Three.js 的 CDN 依赖。
 
-## 数据说明
+## 重新生成
 
-当前版本是根据覆盖范围与已知地标生成的程序化预览，地形不是实测 DEM，建筑也不是逐栋真实建筑。若需要测绘级效果，可按根目录 `DATA_SOURCES.md` 的方案下载 Copernicus DEM、OpenStreetMap 和 Sentinel-2 数据，再替换本目录的输入生成流程。
+```powershell
+python fallback_model/generate_model.py
+```
 
-模型范围记录在 `output/scene_manifest.json`，覆盖济南、长清区以及泰山/泰安周边。几何文件为低分辨率 OBJ，体量远低于 10 GB。
+生成器只使用 Python 和 NumPy，输出在 `fallback_model/output/`。
+
+## 内容
+
+- 低面数区域地形网格
+- 济南、长清区、泰安三组城市建筑块
+- 泰山峰体地标和济南市区、长清区、泰山标签
+- 大明湖水面、超然楼、历下亭、铁公祠、北极阁及大明湖聚焦镜头
+- Blender 相机、灯光、材质与可编辑场景
+- 浏览器中的旋转、缩放、平移和地形着色切换
+
+当前版本是程序化地形预览。大明湖 v0.2 景点层依据济南市园林局公开页面和《大明湖风景区总体规划（2023—2035年）》中的面积、景点与位置资料制作，建筑仍是低多边形示意。
+
+当前版本是程序化地形预览，地形和建筑不是测绘级实测数据。项目没有抓取或复制 Google Earth / Google Maps 影像，避免再分发限制。需要真实 DEM、道路、建筑或遥感贴图时，可按 `DATA_SOURCES.md` 中的 Copernicus DEM、OpenStreetMap 与 Sentinel-2 方案替换输入，并保留相应署名。
+
+## 体积
+
+当前项目约 15 MB，包含可编辑 Blender 工程、GLB、预览图、OBJ 和脚本，远低于最终 10 GB 和过程 20 GB 的限制。`BUDGET.md` 记录了体积控制策略。
+
