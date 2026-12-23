@@ -15,13 +15,15 @@ OUT.mkdir(parents=True, exist_ok=True)
 LON0, LON1 = 116.15, 117.80
 LAT0, LAT1 = 35.80, 37.35
 NX = NY = 220
+REAL_DEM_PATH = OUT / "real_dem_grid.npy"
+REAL_DEM = np.load(REAL_DEM_PATH) if REAL_DEM_PATH.exists() else None
 
 
 def gauss(lon, lat, cx, cy, sx, sy, amp):
     return amp * np.exp(-(((lon-cx)/sx)**2 + ((lat-cy)/sy)**2) * 0.5)
 
 
-def terrain_height(lon, lat):
+def terrain_height_procedural(lon, lat):
     # Smooth regional relief in metres. Peaks are placed at Mount Tai and southern Jinan.
     h = 24.0 + 10.0 * (lat - LAT0) / (LAT1-LAT0)
     h += gauss(lon, lat, 117.105, 36.255, 0.085, 0.075, 1240.0)  # Taishan massif
@@ -33,6 +35,20 @@ def terrain_height(lon, lat):
     h += 11.0 * np.sin((lat-35.92)*13.0) * np.cos((lon-116.35)*5.0)
     return np.maximum(h, 5.0)
 
+
+def terrain_height(lon, lat):
+    """Sample the downsampled real DEM when available, otherwise use the fallback."""
+    if REAL_DEM is None:
+        return terrain_height_procedural(lon, lat)
+    lon_a = np.asarray(lon, dtype=np.float32)
+    lat_a = np.asarray(lat, dtype=np.float32)
+    u = np.clip((lon_a - LON0) / (LON1-LON0) * (NX-1), 0, NX-1)
+    v = np.clip((LAT1 - lat_a) / (LAT1-LAT0) * (NY-1), 0, NY-1)
+    x0 = np.floor(u).astype(int); y0 = np.floor(v).astype(int)
+    x1 = np.clip(x0+1, 0, NX-1); y1 = np.clip(y0+1, 0, NY-1)
+    tx = u-x0; ty = v-y0
+    a=REAL_DEM[y0,x0]; b=REAL_DEM[y0,x1]; c=REAL_DEM[y1,x0]; d=REAL_DEM[y1,x1]
+    return ((a*(1-tx)*(1-ty) + b*tx*(1-ty) + c*(1-tx)*ty + d*tx*ty).astype(np.float32))
 
 def write_obj(path: Path, vertices, faces, materials=None):
     with path.open("w", encoding="utf-8") as f:
@@ -238,13 +254,14 @@ def main():
     changqing_boundary, changqing_nv, changqing_nf = write_context_layers()[3]
     manifest = {
         "title": "济南全域 · 长清区 · 泰山 · 大明湖 轻量三维模型",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "coverage": {"bbox": [LON0, LAT0, LON1, LAT1], "regions": ["Jinan", "Changqing", "Mount Tai / Tai'an"]},
         "terrain": {"file": terrain.name, "grid": [NX, NY], "elevation_m": [round(emin,1), round(emax,1)], "vertical_scale": 0.018},
         "landmarks": {"file": landmarks.name, "vertices": nv, "triangles": nf//1},
         "context_layers": {"roads_file": roads.name, "rivers_file": rivers.name, "jinan_boundary_file": boundary.name, "changqing_boundary_file": changqing_boundary.name, "roads_vertices": roads_nv, "rivers_vertices": rivers_nv},
         "daming_lake": {"water_file": lake.name, "landmark_file": lake_landmarks.name, "water_vertices": lake_nv, "landmark_vertices": lake_lnv, "reference_lake_area_ha": 55.84, "reference_planning_area_ha": 103.74, "sites": ["Chaoran Tower", "Lixia Pavilion", "Tiegong Temple", "Beiji Pavilion"], "source": "Jinan Daming Lake Scenic Area official page and 2023–2035 planning document"},
-        "source": "Procedural fallback terrain and landmark geometry based on named geographic extents and public planning facts; replace with licensed DEM/imagery when available.",
+        "source": "SRTM 1 Arc-Second Global downsampled to the project grid when real_dem_grid.npy is present; otherwise procedural fallback. Landmark geometry is based on named geographic extents and public planning facts.",
+        "real_dem": {"file": "real_dem_grid.npy", "heightmap": "real_dem_heightmap.png", "source_file": "real_dem_sources.json", "used": REAL_DEM is not None},
         "storage_note": "OBJ outputs are intentionally low-resolution and remain far below 10 GB."
     }
     (OUT/"scene_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
