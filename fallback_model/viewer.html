@@ -14,7 +14,7 @@ const controls=new OrbitControls(camera,renderer.domElement); controls.target.se
 scene.add(new THREE.HemisphereLight(0xbfeaff,0x132332,1.6)); const sun=new THREE.DirectionalLight(0xffffff,2.0); sun.position.set(-100,-80,220); scene.add(sun);
 const grid=new THREE.GridHelper(260,26,0x234c60,0x18303e); grid.position.z=-2; scene.add(grid);
 function load(name,color,rough=.95){return new Promise((resolve,reject)=>new OBJLoader().load('output/'+name,o=>{o.traverse(c=>{if(c.isMesh){c.material=new THREE.MeshStandardMaterial({color,roughness:rough,metalness:.03,flatShading:false})}});scene.add(o);resolve(o)},undefined,reject))}
-Promise.all([load('jinan_taishan_terrain.obj',0x4b8d66),load('jinan_taishan_landmarks.obj',0xb8c7d1,.72)]).then(()=>document.querySelector('#status').textContent='模型已加载 · 约 5 MB').catch(e=>document.querySelector('#status').textContent='请通过本地 HTTP 服务打开');
+Promise.all([load('jinan_taishan_terrain.obj',0x4b8d66),load('jinan_taishan_landmarks.obj',0xb8c7d1,.72),load('daming_lake.obj',0x2e9ed3,.18),load('daming_landmarks.obj',0xd7b57a,.62)]).then(()=>document.querySelector('#status').textContent='模型已加载 · 含大明湖景点层').catch(e=>document.querySelector('#status').textContent='请通过本地 HTTP 服务打开');
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 (function loop(){controls.update();renderer.render(scene,camera);requestAnimationFrame(loop)})();
 </script></body></html>

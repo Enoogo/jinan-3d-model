@@ -31,3 +31,14 @@
 ## 影像使用提醒
 
 Google Earth、Google Maps 和 Esri 在线影像受各自条款约束，不应通过抓取瓦片制作可再分发的最终贴图。本项目优先使用 Copernicus Sentinel-2，并在场景说明和发布页面保留数据来源与许可声明。
+
+## 大明湖 v0.2 资料
+
+- 济南市园林局大明湖风景名胜区介绍
+  <https://jnly.jinan.gov.cn/col117783/art/2025/art_117783_4779721.html>
+- 济南市政府《大明湖风景区总体规划（2023—2035年）》
+  <https://www.jinan.gov.cn/attach/0/dcf346415ea04656a2c56cade11bc786.pdf>
+- 规划说明书（景点、四至和历史建筑信息）
+  <https://jnly.jinan.gov.cn/cms_files/jcms1/web25/site/attach/0/574f5b893c504a5ba0c85e61257b7cec.pdf>
+
+本项目按公开规划中的湖面约 55.84 公顷、规划面积 103.74 公顷和景点名称制作低多边形示意。湖岸多段曲线和地标坐标属于建模近似，后续会用许可的 GIS 边界继续细化。

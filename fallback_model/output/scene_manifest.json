@@ -1,5 +1,6 @@
 {
-  "title": "济南全域 · 长清区 · 泰山 轻量三维模型",
+  "title": "济南全域 · 长清区 · 泰山 · 大明湖 轻量三维模型",
+  "version": "0.2.0",
   "coverage": {
     "bbox": [
       116.15,
@@ -30,6 +31,21 @@
     "vertices": 6653,
     "triangles": 9978
   },
-  "source": "Procedural fallback terrain based on named geographic extents; replace with licensed DEM/imagery when available.",
+  "daming_lake": {
+    "water_file": "daming_lake.obj",
+    "landmark_file": "daming_landmarks.obj",
+    "water_vertices": 29,
+    "landmark_vertices": 96,
+    "reference_lake_area_ha": 55.84,
+    "reference_planning_area_ha": 103.74,
+    "sites": [
+      "Chaoran Tower",
+      "Lixia Pavilion",
+      "Tiegong Temple",
+      "Beiji Pavilion"
+    ],
+    "source": "Jinan Daming Lake Scenic Area official page and 2023–2035 planning document"
+  },
+  "source": "Procedural fallback terrain and landmark geometry based on named geographic extents and public planning facts; replace with licensed DEM/imagery when available.",
   "storage_note": "OBJ outputs are intentionally low-resolution and remain far below 10 GB."
 }
