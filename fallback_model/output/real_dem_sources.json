@@ -1,0 +1,26 @@
+{
+  "source": "AWS Terrain Tiles / SRTM 1 Arc-Second Global",
+  "tiles": [
+    "35N 116E",
+    "35N 117E",
+    "36N 116E",
+    "36N 117E",
+    "37N 116E",
+    "37N 117E"
+  ],
+  "bbox_wgs84": [
+    116.15,
+    35.8,
+    117.8,
+    37.35
+  ],
+  "grid": [
+    220,
+    220
+  ],
+  "elevation_m": [
+    2.2,
+    1389.2
+  ],
+  "note": "Downloaded for local build, then downsampled to the project grid."
+}

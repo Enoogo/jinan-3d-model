@@ -42,3 +42,6 @@ Google Earth、Google Maps 和 Esri 在线影像受各自条款约束，不应�
   <https://jnly.jinan.gov.cn/cms_files/jcms1/web25/site/attach/0/574f5b893c504a5ba0c85e61257b7cec.pdf>
 
 本项目按公开规划中的湖面约 55.84 公顷、规划面积 103.74 公顷和景点名称制作低多边形示意。湖岸多段曲线和地标坐标属于建模近似，后续会用许可的 GIS 边界继续细化。
+
+- **本地构建瓦片地址** AWS Terrain Tiles SRTM HGT，可按 https://s3.amazonaws.com/elevation-tiles-prod/skadi/N{lat}/N{lat}E{lon}.hgt.gz 下载，v0.4 仅保留裁剪后的网格，不提交原始瓦片。
+

@@ -22,6 +22,7 @@ python -m http.server 8000
 
 ## 数据说明
 
-当前版本是根据覆盖范围与已知地标生成的程序化预览，地形不是实测 DEM，建筑也不是逐栋真实建筑。若需要测绘级效果，可按根目录 `DATA_SOURCES.md` 的方案下载 Copernicus DEM、OpenStreetMap 和 Sentinel-2 数据，再替换本目录的输入生成流程。
+当前版本优先读取 `output/real_dem_grid.npy` 的 SRTM 裁剪高程，缺失时回退到程序化地形。建筑和景点是低多边形示意，不是逐栋实测建筑。若需要测绘级效果，可按根目录 `DATA_SOURCES.md` 的方案下载 Copernicus DEM、OpenStreetMap 和 Sentinel-2 数据，再替换本目录的输入生成流程。
 
 模型范围记录在 `output/scene_manifest.json`，覆盖济南、长清区以及泰山/泰安周边。几何文件为低分辨率 OBJ，体量远低于 10 GB。
+
