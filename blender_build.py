@@ -20,10 +20,12 @@ terrain_coll = bpy.data.collections.new("01_Terrain")
 landmark_coll = bpy.data.collections.new("02_City_and_Landmarks")
 lake_coll = bpy.data.collections.new("02b_Daming_Lake")
 label_coll = bpy.data.collections.new("03_Labels")
+context_coll = bpy.data.collections.new("04_Context_Layers")
 bpy.context.scene.collection.children.link(terrain_coll)
 bpy.context.scene.collection.children.link(landmark_coll)
 bpy.context.scene.collection.children.link(lake_coll)
 bpy.context.scene.collection.children.link(label_coll)
+bpy.context.scene.collection.children.link(context_coll)
 
 def move_to_collection(obj, coll):
     for c in list(obj.users_collection): c.objects.unlink(obj)
@@ -65,6 +67,11 @@ def water_material():
     m.surface_render_method = "DITHERED"
     return m
 
+def context_material(name, color, rough=0.6):
+    m = bpy.data.materials.new(name); m.diffuse_color=(*color,1); m.use_nodes=True
+    bsdf=m.node_tree.nodes.get("Principled BSDF"); bsdf.inputs["Base Color"].default_value=(*color,1); bsdf.inputs["Roughness"].default_value=rough
+    return m
+
 def city_material():
     m = bpy.data.materials.new("City blocks · cool concrete")
     m.diffuse_color = (0.34, 0.46, 0.54, 1)
@@ -94,6 +101,10 @@ for o in terrain_objs:
 landmark_objs = import_obj(landmark_path)
 lake_objs = import_obj(ROOT / "fallback_model" / "output" / "daming_lake.obj")
 lake_landmark_objs = import_obj(ROOT / "fallback_model" / "output" / "daming_landmarks.obj")
+roads_objs = import_obj(ROOT / "fallback_model" / "output" / "roads.obj")
+rivers_objs = import_obj(ROOT / "fallback_model" / "output" / "rivers.obj")
+boundary_objs = import_obj(ROOT / "fallback_model" / "output" / "jinan_boundary.obj")
+changqing_boundary_objs = import_obj(ROOT / "fallback_model" / "output" / "changqing_boundary.obj")
 for o in landmark_objs:
     o.name = "Jinan Changqing Taishan landmarks"
     o.rotation_euler = (0, 0, 0)
@@ -113,6 +124,10 @@ for o in lake_landmark_objs:
     o.rotation_euler = (0, 0, 0)
     move_to_collection(o, landmark_coll)
     o.data.materials.append(city_material())
+
+for group, name, mat in [(roads_objs, "Major roads", context_material("Roads · amber", (0.92,0.56,0.18), 0.72)), (rivers_objs, "Waterways", water_material()), (boundary_objs, "Jinan outline", context_material("Jinan boundary · gold", (0.98,0.74,0.20), 0.55)), (changqing_boundary_objs, "Changqing outline", context_material("Changqing boundary · cyan", (0.25,0.92,0.88), 0.55))]:
+    for o in group:
+        o.name = name; o.rotation_euler = (0,0,0); move_to_collection(o, context_coll); o.data.materials.append(mat)
 
 # Add readable scene labels. Text lies in the XY plane, so it sits directly over the terrain.
 def add_label(text, loc, size, color):
@@ -173,7 +188,7 @@ blend_path = OUT / 'jinan_taishan_scene.blend'
 bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
 # Select visible model objects for export, excluding camera/lights and ground plane.
 bpy.ops.object.select_all(action='DESELECT')
-for o in terrain_objs + landmark_objs + lake_objs + lake_landmark_objs:
+for o in terrain_objs + landmark_objs + lake_objs + lake_landmark_objs + roads_objs + rivers_objs + boundary_objs + changqing_boundary_objs:
     o.select_set(True)
 bpy.context.view_layer.objects.active = terrain_objs[0] if terrain_objs else None
 try:

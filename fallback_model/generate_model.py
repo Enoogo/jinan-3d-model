@@ -184,17 +184,65 @@ def write_daming_landmarks():
     write_obj(out, v, f)
     return out, len(v), len(f)
 
+
+def write_strip_layer(filename, lines, width, z_offset):
+    """Write a flat ribbon layer for roads, rivers or administrative outlines."""
+    vertices, faces = [], []
+    for pts in lines:
+        base_index = len(vertices) + 1
+        world = []
+        for lon, lat in pts:
+            x, y, _ = geo(lon, lat)
+            z = float(terrain_height(np.array(lon), np.array(lat))) * 0.018 + z_offset
+            world.append(np.array([x, y, z], dtype=np.float32))
+        for i, p in enumerate(world):
+            prev = world[max(0, i-1)]; nxt = world[min(len(world)-1, i+1)]
+            t = nxt[:2] - prev[:2]; t /= max(1e-6, np.linalg.norm(t))
+            q = np.array([-t[1], t[0]], dtype=np.float32)
+            vertices.extend([[p[0]+q[0]*width, p[1]+q[1]*width, p[2]], [p[0]-q[0]*width, p[1]-q[1]*width, p[2]]])
+        for i in range(len(world)-1):
+            a = base_index + i*2
+            faces.extend([(a,a+1,a+2),(a+1,a+3,a+2)])
+    out = OUT / filename
+    write_obj(out, vertices, faces)
+    return out, len(vertices), len(faces)
+
+
+def write_context_layers():
+    roads = [
+        [(116.35,36.69),(116.60,36.68),(116.82,36.67),(117.03,36.66),(117.28,36.64),(117.58,36.61)],
+        [(116.70,36.88),(116.82,36.77),(116.97,36.68),(117.08,36.52),(117.12,36.30),(117.15,36.16)],
+        [(116.48,36.46),(116.70,36.50),(116.96,36.54),(117.20,36.56),(117.46,36.55)],
+        [(117.00,36.92),(117.10,36.80),(117.23,36.68),(117.40,36.60),(117.62,36.54)],
+    ]
+    rivers = [
+        [(116.18,37.05),(116.40,37.01),(116.66,37.02),(116.92,36.99),(117.18,37.01),(117.45,36.98),(117.78,37.01)],
+        [(116.50,36.88),(116.72,36.86),(116.91,36.82),(117.12,36.84),(117.38,36.82)],
+        [(116.79,36.15),(116.96,36.20),(117.11,36.23),(117.32,36.20),(117.55,36.13)],
+    ]
+    boundary = [[(116.21,37.27),(116.18,36.80),(116.28,36.30),(116.60,35.98),(117.02,35.88),(117.44,36.02),(117.71,36.35),(117.77,36.82),(117.72,37.24),(117.35,37.34),(116.80,37.37),(116.21,37.27)]]
+    changqing = [[(116.53,36.72),(116.58,36.42),(116.78,36.29),(116.92,36.46),(116.90,36.69),(116.78,36.80),(116.53,36.72)]]
+    return (write_strip_layer("roads.obj", roads, 0.055, 0.12),
+            write_strip_layer("rivers.obj", rivers, 0.085, 0.16),
+            write_strip_layer("jinan_boundary.obj", boundary, 0.018, 0.20),
+            write_strip_layer("changqing_boundary.obj", changqing, 0.018, 0.21))
+
 def main():
     terrain, emin, emax = write_terrain()
     landmarks, nv, nf = write_landmarks()
     lake, lake_nv, lake_nf = write_daming_lake()
     lake_landmarks, lake_lnv, lake_lnf = write_daming_landmarks()
+    roads, roads_nv, roads_nf = write_context_layers()[0]
+    rivers, rivers_nv, rivers_nf = write_context_layers()[1]
+    boundary, boundary_nv, boundary_nf = write_context_layers()[2]
+    changqing_boundary, changqing_nv, changqing_nf = write_context_layers()[3]
     manifest = {
         "title": "济南全域 · 长清区 · 泰山 · 大明湖 轻量三维模型",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "coverage": {"bbox": [LON0, LAT0, LON1, LAT1], "regions": ["Jinan", "Changqing", "Mount Tai / Tai'an"]},
         "terrain": {"file": terrain.name, "grid": [NX, NY], "elevation_m": [round(emin,1), round(emax,1)], "vertical_scale": 0.018},
         "landmarks": {"file": landmarks.name, "vertices": nv, "triangles": nf//1},
+        "context_layers": {"roads_file": roads.name, "rivers_file": rivers.name, "jinan_boundary_file": boundary.name, "changqing_boundary_file": changqing_boundary.name, "roads_vertices": roads_nv, "rivers_vertices": rivers_nv},
         "daming_lake": {"water_file": lake.name, "landmark_file": lake_landmarks.name, "water_vertices": lake_nv, "landmark_vertices": lake_lnv, "reference_lake_area_ha": 55.84, "reference_planning_area_ha": 103.74, "sites": ["Chaoran Tower", "Lixia Pavilion", "Tiegong Temple", "Beiji Pavilion"], "source": "Jinan Daming Lake Scenic Area official page and 2023–2035 planning document"},
         "source": "Procedural fallback terrain and landmark geometry based on named geographic extents and public planning facts; replace with licensed DEM/imagery when available.",
         "storage_note": "OBJ outputs are intentionally low-resolution and remain far below 10 GB."
@@ -204,6 +252,7 @@ def main():
 
 if __name__ == '__main__':
     main()
+
 
 
 

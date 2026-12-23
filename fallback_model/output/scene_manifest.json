@@ -1,6 +1,6 @@
 {
   "title": "济南全域 · 长清区 · 泰山 · 大明湖 轻量三维模型",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "coverage": {
     "bbox": [
       116.15,
@@ -30,6 +30,14 @@
     "file": "jinan_taishan_landmarks.obj",
     "vertices": 6653,
     "triangles": 9978
+  },
+  "context_layers": {
+    "roads_file": "roads.obj",
+    "rivers_file": "rivers.obj",
+    "jinan_boundary_file": "jinan_boundary.obj",
+    "changqing_boundary_file": "changqing_boundary.obj",
+    "roads_vertices": 44,
+    "rivers_vertices": 34
   },
   "daming_lake": {
     "water_file": "daming_lake.obj",
