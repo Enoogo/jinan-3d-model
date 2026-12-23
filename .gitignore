@@ -1,0 +1,13 @@
+# Blender and temporary files
+*.blend1
+__pycache__/
+*.pyc
+.cache/
+tmp/
+# Local server logs
+*.log
+# Large local data that should be clipped before committing
+*.hgt
+*.hgt.gz
+*.tif
+*.tiff
