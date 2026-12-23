@@ -1,0 +1,36 @@
+# 济南全域 · 长清区 · 泰山三维模型
+
+这是一个可直接运行的轻量三维地形项目。打开 `index.html` 可以查看覆盖济南市域、长清区和泰山/泰安周边的交互场景。
+
+## 运行
+
+在项目根目录启动本地 HTTP 服务
+
+```powershell
+python -m http.server 8000
+```
+
+然后访问 `http://localhost:8000/index.html`。浏览器需要能加载 Three.js 的 CDN 依赖。
+
+## 重新生成
+
+```powershell
+python fallback_model/generate_model.py
+```
+
+生成器只使用 Python 和 NumPy，输出在 `fallback_model/output/`。
+
+## 内容
+
+- 低面数区域地形网格
+- 济南、长清区、泰安三组城市建筑块
+- 泰山峰体地标和济南市区、长清区、泰山标签
+- Blender 相机、灯光、材质与可编辑场景
+- 浏览器中的旋转、缩放、平移和地形着色切换
+
+当前版本是程序化地形预览，地形和建筑不是测绘级实测数据。项目没有抓取或复制 Google Earth / Google Maps 影像，避免再分发限制。需要真实 DEM、道路、建筑或遥感贴图时，可按 `DATA_SOURCES.md` 中的 Copernicus DEM、OpenStreetMap 与 Sentinel-2 方案替换输入，并保留相应署名。
+
+## 体积
+
+当前项目约 15 MB，包含可编辑 Blender 工程、GLB、预览图、OBJ 和脚本，远低于最终 10 GB 和过程 20 GB 的限制。`BUDGET.md` 记录了体积控制策略。
+
