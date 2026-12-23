@@ -18,7 +18,7 @@ python -m http.server 8000
 python fallback_model/generate_model.py
 ```
 
-生成器只使用 Python 和 NumPy，输出在 `fallback_model/output/`。
+生成器只使用 Python 和 NumPy，输出在 `fallback_model/output/`。`build_real_dem.py` 可重新下载公开 SRTM 瓦片并生成裁剪高程，原始瓦片缓存按 `.gitignore` 排除。
 
 ## 内容
 
@@ -27,14 +27,17 @@ python fallback_model/generate_model.py
 - 泰山峰体地标和济南市区、长清区、泰山标签
 - 大明湖水面、超然楼、历下亭、铁公祠、北极阁及大明湖聚焦镜头
 - 道路、水系、济南市域和长清区边界图层及显隐控制
+- SRTM 1 Arc-Second Global 真实高程裁剪到 220 × 220 网格
 - Blender 相机、灯光、材质与可编辑场景
 - 浏览器中的旋转、缩放、平移和地形着色切换
 
-当前版本是程序化地形预览。大明湖 v0.2 景点层依据济南市园林局公开页面和《大明湖风景区总体规划（2023—2035年）》中的面积、景点与位置资料制作，建筑仍是低多边形示意。
+当前版本采用 SRTM 1 Arc-Second Global 的裁剪高程。大明湖 v0.2 景点层依据济南市园林局公开页面和《大明湖风景区总体规划（2023—2035年）》中的面积、景点与位置资料制作，建筑仍是低多边形示意。
 
-当前版本是程序化地形预览，地形和建筑不是测绘级实测数据。项目没有抓取或复制 Google Earth / Google Maps 影像，避免再分发限制。需要真实 DEM、道路、建筑或遥感贴图时，可按 `DATA_SOURCES.md` 中的 Copernicus DEM、OpenStreetMap 与 Sentinel-2 方案替换输入，并保留相应署名。
+建筑与景点仍是低多边形示意，不等同于测绘级建筑数据。项目没有抓取或复制 Google Earth / Google Maps 影像，避免再分发限制。需要真实 DEM、道路、建筑或遥感贴图时，可按 `DATA_SOURCES.md` 中的 Copernicus DEM、OpenStreetMap 与 Sentinel-2 方案替换输入，并保留相应署名。
 
 ## 体积
 
 当前项目约 15 MB，包含可编辑 Blender 工程、GLB、预览图、OBJ 和脚本，远低于最终 10 GB 和过程 20 GB 的限制。`BUDGET.md` 记录了体积控制策略。
+
+
 

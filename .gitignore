@@ -11,3 +11,5 @@ tmp/
 *.hgt.gz
 *.tif
 *.tiff
+
+dem_cache/
