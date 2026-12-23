@@ -122,15 +122,81 @@ def write_landmarks():
     return out, len(v), len(f)
 
 
+
+def write_daming_lake():
+    """Create a stylised lake surface using the official planning footprint scale.
+
+    The official 2023–2035 plan lists a planning area of 103.74 ha and a lake
+    surface of about 55.84 ha. The polygon is an intentionally low-poly outline
+    placed at the published city-centre location for the v0.2 landmark pass.
+    """
+    cx, cy = 117.019, 36.672
+    ring = []
+    for i in range(28):
+        a = 2.0 * math.pi * i / 28.0
+        # Irregular shoreline, with a gently pointed east and west end.
+        rr = 1.0 + 0.08 * math.sin(3*a + 0.4) + 0.045 * math.sin(7*a)
+        lon = cx + 0.0082 * rr * math.cos(a)
+        lat = cy + 0.0057 * rr * math.sin(a)
+        ring.append((lon, lat))
+    base_z = float(terrain_height(np.array(cx), np.array(cy))) * 0.018 + 1.0
+    gx, gy, _ = geo(cx, cy)
+    vertices = [[gx, gy, base_z]]
+    for lon, lat in ring:
+        gx, gy, _ = geo(lon, lat)
+        vertices.append([gx, gy, base_z + 0.01])
+    faces = []
+    for i in range(28):
+        a = 1 + i; b = 1 + ((i+1) % 28)
+        faces.append((1, a, b))
+    out = OUT / "daming_lake.obj"
+    write_obj(out, vertices, faces)
+    return out, len(vertices), len(faces)
+
+
+def write_daming_landmarks():
+    """Create recognisable low-poly landmarks around Daming Lake."""
+    v, f = [], []
+    def building(lon, lat, sx, sy, h):
+        x, y, _ = geo(lon, lat)
+        ground = float(terrain_height(np.array(lon), np.array(lat))) * 0.018 + 0.14
+        add_box(v, f, x, y, ground, sx, sy, h)
+        return ground
+    # Chaoran Tower, east side of the lake. The official plan describes a
+    # seven-storey, 51.70 m tower. The preview uses a readable vertical scale.
+    g = building(117.024, 36.668, 3.2, 2.8, 8.2)
+    x, y, _ = geo(117.024, 36.668)
+    add_box(v, f, x, y, g+8.2, 3.8, 3.2, 0.42)
+    add_box(v, f, x, y, g+8.62, 2.4, 2.2, 1.0)
+    add_box(v, f, x, y, g+9.62, 1.25, 1.25, 1.1)
+    add_box(v, f, x, y, g+10.72, 0.45, 0.45, 1.2)
+    # Lixia Pavilion on the central island.
+    g = building(117.017, 36.675, 1.25, 1.05, 1.45)
+    x, y, _ = geo(117.017, 36.675)
+    add_box(v, f, x, y, g+1.45, 1.65, 1.45, 0.18)
+    add_box(v, f, x, y, g+1.63, 0.36, 0.36, 0.65)
+    # Tiegong Temple west/south and Beiji Pavilion on the north side.
+    g = building(117.011, 36.666, 2.5, 1.5, 1.15)
+    x, y, _ = geo(117.011, 36.666); add_box(v, f, x, y, g+1.15, 2.9, 1.8, 0.18)
+    g = building(117.019, 36.682, 1.75, 1.45, 1.55)
+    x, y, _ = geo(117.019, 36.682); add_box(v, f, x, y, g+1.55, 2.2, 1.8, 0.2)
+    out = OUT / "daming_landmarks.obj"
+    write_obj(out, v, f)
+    return out, len(v), len(f)
+
 def main():
     terrain, emin, emax = write_terrain()
     landmarks, nv, nf = write_landmarks()
+    lake, lake_nv, lake_nf = write_daming_lake()
+    lake_landmarks, lake_lnv, lake_lnf = write_daming_landmarks()
     manifest = {
-        "title": "济南全域 · 长清区 · 泰山 轻量三维模型",
+        "title": "济南全域 · 长清区 · 泰山 · 大明湖 轻量三维模型",
+        "version": "0.2.0",
         "coverage": {"bbox": [LON0, LAT0, LON1, LAT1], "regions": ["Jinan", "Changqing", "Mount Tai / Tai'an"]},
         "terrain": {"file": terrain.name, "grid": [NX, NY], "elevation_m": [round(emin,1), round(emax,1)], "vertical_scale": 0.018},
         "landmarks": {"file": landmarks.name, "vertices": nv, "triangles": nf//1},
-        "source": "Procedural fallback terrain based on named geographic extents; replace with licensed DEM/imagery when available.",
+        "daming_lake": {"water_file": lake.name, "landmark_file": lake_landmarks.name, "water_vertices": lake_nv, "landmark_vertices": lake_lnv, "reference_lake_area_ha": 55.84, "reference_planning_area_ha": 103.74, "sites": ["Chaoran Tower", "Lixia Pavilion", "Tiegong Temple", "Beiji Pavilion"], "source": "Jinan Daming Lake Scenic Area official page and 2023–2035 planning document"},
+        "source": "Procedural fallback terrain and landmark geometry based on named geographic extents and public planning facts; replace with licensed DEM/imagery when available.",
         "storage_note": "OBJ outputs are intentionally low-resolution and remain far below 10 GB."
     }
     (OUT/"scene_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
@@ -138,4 +204,7 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+
 
