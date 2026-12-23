@@ -1,6 +1,6 @@
 {
   "title": "济南全域 · 长清区 · 泰山 · 大明湖 轻量三维模型",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "coverage": {
     "bbox": [
       116.15,
@@ -21,8 +21,8 @@
       220
     ],
     "elevation_m": [
-      5.0,
-      1426.1
+      2.2,
+      1389.1
     ],
     "vertical_scale": 0.018
   },
@@ -54,6 +54,12 @@
     ],
     "source": "Jinan Daming Lake Scenic Area official page and 2023–2035 planning document"
   },
-  "source": "Procedural fallback terrain and landmark geometry based on named geographic extents and public planning facts; replace with licensed DEM/imagery when available.",
+  "source": "SRTM 1 Arc-Second Global downsampled to the project grid when real_dem_grid.npy is present; otherwise procedural fallback. Landmark geometry is based on named geographic extents and public planning facts.",
+  "real_dem": {
+    "file": "real_dem_grid.npy",
+    "heightmap": "real_dem_heightmap.png",
+    "source_file": "real_dem_sources.json",
+    "used": true
+  },
   "storage_note": "OBJ outputs are intentionally low-resolution and remain far below 10 GB."
 }
