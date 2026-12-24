@@ -107,17 +107,7 @@ def write_landmarks():
         add_box(v, f, x, y, ground, sx, sy, h)
     # A low-resolution urban fabric around Jinan, Changqing and Tai'an.
     rng = np.random.default_rng(20261223)
-    clusters = [(117.00,36.66,22,24,0.040,0.030),
-                (116.75,36.55,11,12,0.028,0.022),
-                (117.10,36.20,12,14,0.028,0.021)]
-    for cx,cy,nx,ny,dx,dy in clusters:
-        for iy in range(ny):
-            for ix in range(nx):
-                lon = cx + (ix-(nx-1)/2)*dx + rng.normal(0,dx*0.10)
-                lat = cy + (iy-(ny-1)/2)*dy + rng.normal(0,dy*0.10)
-                sx = rng.uniform(0.7, 1.8); sy = rng.uniform(0.7, 1.8)
-                h = rng.uniform(0.5, 5.8)
-                building(lon,lat,sx,sy,h,"block")
+    # Base city footprints are supplied by osm_buildings.obj in v0.8.
     # Landmark towers and a stylized Taishan summit.
     for lon,lat,sx,sy,h in [(117.121,36.671,3.8,3.8,12.0), # central high-rise
                             (117.024,36.666,2.8,2.8,8.0),  # Baotu Spring vicinity

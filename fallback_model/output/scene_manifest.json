@@ -28,18 +28,16 @@
   },
   "landmarks": {
     "file": "jinan_taishan_landmarks.obj",
-    "vertices": 6653,
-    "triangles": 9978
+    "vertices": 29,
+    "triangles": 42
   },
   "context_layers": {
-    "roads_file": "osm_roads.obj",
-    "rivers_file": "osm_waterways.obj",
+    "roads_file": "roads.obj",
+    "rivers_file": "rivers.obj",
     "jinan_boundary_file": "jinan_boundary.obj",
     "changqing_boundary_file": "changqing_boundary.obj",
     "roads_vertices": 44,
-    "rivers_vertices": 34,
-    "roads_source": "OpenStreetMap via Geofabrik",
-    "water_source": "OpenStreetMap via Geofabrik"
+    "rivers_vertices": 34
   },
   "daming_lake": {
     "water_file": "daming_lake.obj",
@@ -81,7 +79,10 @@
     "roads_geojson": "osm_roads.geojson",
     "waterways_geojson": "osm_waterways.geojson",
     "source_metadata": "osm_layers_sources.json",
-    "used": true
+    "used": true,
+    "buildings_obj": "osm_buildings.obj",
+    "buildings_metadata": "osm_buildings_sources.json",
+    "buildings_used": true
   },
   "storage_note": "OBJ outputs are intentionally low-resolution and remain far below 10 GB."
 }
