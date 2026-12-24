@@ -12,8 +12,8 @@ def world_xy(lon,lat): return ((lon-(LON0+LON1)/2)*86.0,(lat-(LAT0+LAT1)/2)*111.
 class BuildingHandler(osmium.SimpleHandler):
     def __init__(self): super().__init__(); self.items=[]
     def way(self,w):
-        tags={str(k):str(v) for k,v in w.tags}; b=tags.get('building')
-        if not b or b in {'no','roof'} or tags.get('building:part'): return
+        tags={str(k):str(v) for k,v in w.tags}; b=tags.get('building') or tags.get('building:part')
+        if not b or b in {'no','roof'}: return
         coords=[]
         try:
             for n in w.nodes:
@@ -64,3 +64,5 @@ with (OUT/'osm_buildings.obj').open('w',encoding='utf-8') as f:
 meta={'source':'OpenStreetMap via Geofabrik Shandong extract','bbox':[LON0,LAT0,LON1,LAT1],'buildings':len(h.items),'vertices':len(verts),'faces':len(faces),'types':counts,'height_rule':'OSM height/building:levels, 2x visual vertical exaggeration, clamped 0.08–2.6 world units'}
 (OUT/'osm_buildings_sources.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps(meta,ensure_ascii=False,indent=2))
+
+
