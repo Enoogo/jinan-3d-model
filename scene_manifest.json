@@ -1,0 +1,35 @@
+{
+  "title": "济南全域 · 长清区 · 泰山 轻量三维模型",
+  "coverage": {
+    "bbox": [
+      116.15,
+      35.8,
+      117.8,
+      37.35
+    ],
+    "regions": [
+      "Jinan",
+      "Changqing",
+      "Mount Tai / Tai'an"
+    ]
+  },
+  "terrain": {
+    "file": "jinan_taishan_terrain.obj",
+    "grid": [
+      220,
+      220
+    ],
+    "elevation_m": [
+      5.0,
+      1426.1
+    ],
+    "vertical_scale": 0.018
+  },
+  "landmarks": {
+    "file": "jinan_taishan_landmarks.obj",
+    "vertices": 6653,
+    "triangles": 9978
+  },
+  "source": "Procedural fallback terrain based on named geographic extents; replace with licensed DEM/imagery when available.",
+  "storage_note": "OBJ outputs are intentionally low-resolution and remain far below 10 GB."
+}
