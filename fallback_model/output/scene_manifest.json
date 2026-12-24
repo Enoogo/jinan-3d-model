@@ -1,6 +1,6 @@
 {
   "title": "济南全域 · 长清区 · 泰山 · 大明湖 轻量三维模型",
-  "version": "0.4.0",
+  "version": "0.8.0",
   "coverage": {
     "bbox": [
       116.15,
@@ -32,12 +32,14 @@
     "triangles": 9978
   },
   "context_layers": {
-    "roads_file": "roads.obj",
-    "rivers_file": "rivers.obj",
+    "roads_file": "osm_roads.obj",
+    "rivers_file": "osm_waterways.obj",
     "jinan_boundary_file": "jinan_boundary.obj",
     "changqing_boundary_file": "changqing_boundary.obj",
     "roads_vertices": 44,
-    "rivers_vertices": 34
+    "rivers_vertices": 34,
+    "roads_source": "OpenStreetMap via Geofabrik",
+    "water_source": "OpenStreetMap via Geofabrik"
   },
   "daming_lake": {
     "water_file": "daming_lake.obj",
@@ -59,6 +61,26 @@
     "file": "real_dem_grid.npy",
     "heightmap": "real_dem_heightmap.png",
     "source_file": "real_dem_sources.json",
+    "used": true
+  },
+  "lod": {
+    "files": [
+      "jinan_taishan_terrain.obj",
+      "terrain_lod_110.obj",
+      "terrain_lod_55.obj"
+    ],
+    "grids": [
+      220,
+      110,
+      55
+    ]
+  },
+  "osm": {
+    "roads_obj": "osm_roads.obj",
+    "waterways_obj": "osm_waterways.obj",
+    "roads_geojson": "osm_roads.geojson",
+    "waterways_geojson": "osm_waterways.geojson",
+    "source_metadata": "osm_layers_sources.json",
     "used": true
   },
   "storage_note": "OBJ outputs are intentionally low-resolution and remain far below 10 GB."

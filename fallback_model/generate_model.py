@@ -254,7 +254,7 @@ def main():
     changqing_boundary, changqing_nv, changqing_nf = write_context_layers()[3]
     manifest = {
         "title": "济南全域 · 长清区 · 泰山 · 大明湖 轻量三维模型",
-        "version": "0.4.0",
+        "version": "0.8.0",
         "coverage": {"bbox": [LON0, LAT0, LON1, LAT1], "regions": ["Jinan", "Changqing", "Mount Tai / Tai'an"]},
         "terrain": {"file": terrain.name, "grid": [NX, NY], "elevation_m": [round(emin,1), round(emax,1)], "vertical_scale": 0.018},
         "landmarks": {"file": landmarks.name, "vertices": nv, "triangles": nf//1},
@@ -262,6 +262,8 @@ def main():
         "daming_lake": {"water_file": lake.name, "landmark_file": lake_landmarks.name, "water_vertices": lake_nv, "landmark_vertices": lake_lnv, "reference_lake_area_ha": 55.84, "reference_planning_area_ha": 103.74, "sites": ["Chaoran Tower", "Lixia Pavilion", "Tiegong Temple", "Beiji Pavilion"], "source": "Jinan Daming Lake Scenic Area official page and 2023–2035 planning document"},
         "source": "SRTM 1 Arc-Second Global downsampled to the project grid when real_dem_grid.npy is present; otherwise procedural fallback. Landmark geometry is based on named geographic extents and public planning facts.",
         "real_dem": {"file": "real_dem_grid.npy", "heightmap": "real_dem_heightmap.png", "source_file": "real_dem_sources.json", "used": REAL_DEM is not None},
+        "lod": {"files": ["jinan_taishan_terrain.obj", "terrain_lod_110.obj", "terrain_lod_55.obj"], "grids": [220,110,55]},
+        "osm": {"roads_obj": "osm_roads.obj", "waterways_obj": "osm_waterways.obj", "roads_geojson": "osm_roads.geojson", "waterways_geojson": "osm_waterways.geojson", "source_metadata": "osm_layers_sources.json", "used": (OUT/"osm_roads.obj").exists()},
         "storage_note": "OBJ outputs are intentionally low-resolution and remain far below 10 GB."
     }
     (OUT/"scene_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
@@ -269,6 +271,9 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+
 
 
 

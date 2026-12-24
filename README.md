@@ -16,6 +16,9 @@ python -m http.server 8000
 
 ```powershell
 python fallback_model/generate_model.py
+python build_real_dem.py
+python build_osm_layers.py
+python build_lod.py
 ```
 
 生成器只使用 Python 和 NumPy，输出在 `fallback_model/output/`。`build_real_dem.py` 可重新下载公开 SRTM 瓦片并生成裁剪高程，原始瓦片缓存按 `.gitignore` 排除。
@@ -31,6 +34,7 @@ python fallback_model/generate_model.py
 - 按高程自动变色的地形材质和高程图例
 - 济南市区、长清区、大明湖和泰山场景书签
 - POI JSON 点位层与近景地标标签
+- 真实 OSM 道路水系和 55/110/220 三档 LOD
 - Blender 相机、灯光、材质与可编辑场景
 - 浏览器中的旋转、缩放、平移和地形着色切换
 
@@ -40,7 +44,8 @@ python fallback_model/generate_model.py
 
 ## 体积
 
-当前项目约 15 MB，包含可编辑 Blender 工程、GLB、预览图、OBJ 和脚本，远低于最终 10 GB 和过程 20 GB 的限制。`BUDGET.md` 记录了体积控制策略。
+当前工作树约 50 MB，包含真实 OSM 图层、可编辑 Blender 工程、GLB、预览图、OBJ、GeoJSON 和脚本，远低于最终 10 GB 和过程 20 GB 的限制。`BUDGET.md` 记录了体积控制策略。
+
 
 
 

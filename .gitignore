@@ -13,3 +13,6 @@ tmp/
 *.tiff
 
 dem_cache/
+
+osm_cache/
+

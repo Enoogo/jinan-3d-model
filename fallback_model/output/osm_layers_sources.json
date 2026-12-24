@@ -1,0 +1,14 @@
+{
+  "source": "OpenStreetMap via Geofabrik Shandong extract",
+  "bbox": [
+    116.15,
+    35.8,
+    117.8,
+    37.35
+  ],
+  "roads_features": 12000,
+  "water_features": 4000,
+  "road_obj_vertices": 71544,
+  "water_obj_vertices": 124096,
+  "note": "Original PBF is excluded from Git. GeoJSON and OBJ are clipped to the project bbox."
+}
